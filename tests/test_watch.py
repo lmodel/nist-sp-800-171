@@ -6,6 +6,7 @@ they read no network: a newer release that dropped the catalog's folder, a
 network failure, a file NIST adds beside the catalog, and a moved tag.
 """
 
+import http.client
 import importlib.util
 import io
 import json
@@ -121,11 +122,11 @@ def test_a_newer_release_without_the_folder_is_reported(watch, tmp_path):
 
 def test_a_network_failure_still_writes_the_report(watch, tmp_path):
     """When doi.org cannot be reached, the editions check says so, the catalog
-    check still runs, and the exit is 1."""
+    check still runs, and the exit is 2."""
     upstream = Upstream(watch)
-    upstream.doi_error = urllib.error.URLError("timed out")
+    upstream.doi_error = urllib.error.URLError(OSError("timed out"))
     code, text = _run(watch, upstream, tmp_path)
-    assert code == 1
+    assert code == 2
     assert "**The editions check could not finish: <urlopen error timed out>.**" in text
     assert "2 of 2 copied files match" in text
 
@@ -161,3 +162,24 @@ def test_a_changed_licence_at_a_newer_release_is_reported(watch, tmp_path):
     code, text = _run(watch, upstream, tmp_path)
     assert code == 1
     assert "v1.7.0 changes `LICENSE.md`" in text
+
+
+@pytest.mark.parametrize(
+    ("err", "unanswered"),
+    [
+        (urllib.error.HTTPError("https://x.example", 403, "no", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 429, "wait", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 503, "busy", None, None), True),
+        (urllib.error.URLError(ConnectionRefusedError()), True),
+        (TimeoutError(), True),
+        (http.client.IncompleteRead(b""), True),
+        (urllib.error.HTTPError("https://x.example", 404, "gone", None, None), False),
+        (urllib.error.HTTPError("https://x.example", 302, "moved", None, None), False),
+        (urllib.error.URLError("refused a redirect"), False),
+        (ValueError("another shape"), False),
+        (FileNotFoundError("a pinned copy"), False),
+    ],
+)
+def test_which_failures_mean_no_answer(watch, err, unanswered):
+    """Only a source that refuses, is busy or breaks off did not answer."""
+    assert watch._unanswered(err) is unanswered
