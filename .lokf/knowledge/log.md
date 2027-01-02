@@ -1,5 +1,16 @@
 # Change Log
 
+## 2027-01-02
+
+* **Changed**: Generated artefacts now says the pre-commit hooks also leave the `lokf adapt` copy alone, since `.pre-commit-config.yaml`'s exclude pattern now names `.lokf/schema/nist-sp-800-171.yaml` too.
+* **Changed**: Test data and tests now counts seven tests in `tests/test_watch.py`, since a baseline case and a parametrized test of `_unanswered` were added.
+* **Changed**: Scope, influences and mappings no longer cites the README's Influences section or lmodel/slsa as an influence; the README dropped that section and makes no such claim any more.
+* **Changed**: Semantic release now names the pinned semantic-release version as 26.0.3; `.release/package.json` and its lockfile moved from 25.0.9.
+* **Changed**: Knowledge Registrar now gives the weekly schedule as 06:17 UTC, not 06:00, and says its validate job also checks run records under `runs/` against `schema/run-record.yaml`.
+* **Changed**: Knowledge sync now says the workflow runs daily, not weekly, and describes its actual four jobs (earlier, sync, lock, publish); the `review` and `push-workflows` jobs it named do not exist, and a workflow-file change is attached for a person to apply, never pushed.
+* **Changed**: Knowledge Release now names the evidence table it attaches, `evidence-<tag>-<name>.tsv`, one row per `generated` record and `verified` event, and the provenance file kept beside the release assets; neither was mentioned before.
+* **Changed**: Knowledge Librarian now describes its daily, per-repository-weekday schedule instead of a fixed Monday 05:00 UTC, names its actual six jobs, and says the skill installs from the pinned `ktl` package rather than a `TRUST_LADDER_SKILLS_REF` git ref, which the workflow no longer uses.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

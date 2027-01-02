@@ -27,7 +27,7 @@ sources:
     title: the naming rule
 generated:
   by: process:ktl-librarian
-  at: "2026-10-30T08:39:12Z"
+  at: "2027-01-02T12:21:26Z"
 status: draft
 ---
 
@@ -63,5 +63,5 @@ It holds the places where the catalog departs from the publication in `KNOWN_DEP
 [^data]: tests/data, valid/ and invalid/
 [^test_data.py]: tests/test_data.py, the four tests
 [^test_upstream.py]: tests/test_upstream.py, the tests, COUNTS and KNOWN_DEPARTURES
-[^test_watch.py]: tests/test_watch.py, the stubbed upstream and its six tests
+[^test_watch.py]: tests/test_watch.py, the stubbed upstream and its seven tests
 [^test_schema_rules.py]: tests/test_schema_rules.py, NEIGHBOURS and the tests

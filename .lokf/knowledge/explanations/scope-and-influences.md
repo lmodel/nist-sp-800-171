@@ -3,7 +3,7 @@ type: Explanation
 id: https://w3id.org/lmodel/nist-sp-800-171/knowledge/explanations/scope-and-influences
 genre: explanation
 title: Scope, influences and mappings
-description: "What the schema renders and what it leaves out: SP 800-171 Revision 3 with the procedures of SP 800-171A Revision 3 and nothing beyond them, with lmodel/slsa as its one influence on layout. It maps its classes to lmodel/oscal's, as NIST's catalog renders them, carries each requirement's SP 800-53 source controls as data, and names the publications the requirements reference; it models neither the publication's other chapters, SP 800-172 nor the withdrawn requirements' former text."
+description: "What the schema renders and what it leaves out: SP 800-171 Revision 3 with the procedures of SP 800-171A Revision 3 and nothing beyond them. It maps its classes to lmodel/oscal's, as NIST's catalog renders them, carries each requirement's SP 800-53 source controls as data, and names the publications the requirements reference; it models neither the publication's other chapters, SP 800-172 nor the withdrawn requirements' former text."
 resource: README.md
 about:
   - https://w3id.org/lmodel/nist-sp-800-171/knowledge/datasets/nist-sp-800-171-linkml-schema
@@ -19,7 +19,7 @@ sources:
     title: the section on what is left out
 generated:
   by: process:ktl-librarian
-  at: "2026-10-30T01:13:03Z"
+  at: "2027-01-02T12:21:26Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -28,7 +28,7 @@ verified:
 
 # Scope, influences and mappings
 
-The schema renders one publication, SP 800-171, at one final revision, Revision 3, with the assessment procedures that SP 800-171A Revision 3 gives each requirement. The README's Influences section says that nothing beyond the two publications shaped it, and that its release asset and governance files follow lmodel/slsa.[^readme.md]
+The schema renders one publication, SP 800-171, at one final revision, Revision 3, with the assessment procedures that SP 800-171A Revision 3 gives each requirement.
 
 ## Why the publication's own elements
 
@@ -45,6 +45,6 @@ The README says that the schema crosses to three kinds of vocabulary and borrows
 - the enhanced security requirements of SP 800-172, and what a withdrawn requirement once required, beyond its number, status and successors;
 - the catalog's own metadata, roles and parties, and the four back-matter resources no requirement references.[^about.md]
 
-[^readme.md]: README.md, the Influences, Mappings and Not modelled here sections
+[^readme.md]: README.md, the Mappings and Not modelled here sections
 [^changelog.md]: CHANGELOG.md, the Changed entries under Unreleased
 [^about.md]: docs/about.md, What is left out
