@@ -26,7 +26,7 @@ sources:
     title: the exclude pattern
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T03:09:05Z"
+  at: "2027-01-02T12:21:26Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -41,7 +41,7 @@ Every file here is generated from `src/nist_sp_800_171/schema/nist_sp_800_171.ya
 
 `just gen-doc` writes `docs/schema/nist_sp_800_171.yaml` and the element pages under `docs/elements/`, which git ignores. `just lokf-adapt` writes `.lokf/schema/nist-sp-800-171.yaml`. `just test` regenerates the dataclasses too, and under LinkML 1.12.1 it leaves no change, because the generated files carry no generation date.
 
-The pre-commit hooks leave these folders alone, with NIST's catalog copy, the neighbours' copies and the sidecar's scripts, because no hook may rewrite a file the repository does not write by hand.[^pre-commit-config.yaml]
+The pre-commit hooks leave these folders alone, with NIST's catalog copy, the adapt copy at `.lokf/schema/nist-sp-800-171.yaml`, the neighbours' copies and the sidecar's scripts, because no hook may rewrite a file the repository does not write by hand.[^pre-commit-config.yaml]
 
 [^justfile]: justfile, the gen-project and gen-doc recipes
 [^generators.yaml]: .linkml/generators.yaml, excludes and generator_args
